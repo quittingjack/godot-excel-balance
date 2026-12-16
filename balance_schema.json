@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "title": "RPG Demo Balance Workbook",
+  "validator_script": "res://demo/scripts/demo_balance_validator.gd",
+  "sheets": [
+    {
+      "id": "items",
+      "title": "Items",
+      "folder": "res://demo/data/items",
+      "resource_class": "ItemData",
+      "id_field": "id",
+      "description": "Weapons, armor, potions, and crafting loot (demo/data/items/*.tres).",
+      "columns": [
+        { "field": "id", "label": "Item ID", "type": "id", "width": 22 },
+        { "field": "display_name", "label": "Display Name", "type": "string", "required": true, "width": 22 },
+        { "field": "category", "label": "Category", "type": "enum", "values": ["weapon", "armor", "consumable", "material"], "width": 15 },
+        { "field": "rarity", "label": "Rarity", "type": "enum", "values": ["common", "uncommon", "rare", "epic", "legendary"], "width": 14 },
+        { "field": "buy_price", "label": "Buy Price", "type": "int", "min": 0, "max": 1000000, "width": 14 },
+        { "field": "sell_price", "label": "Sell Price", "type": "int", "min": 0, "max": 1000000, "width": 14 },
+        { "field": "attack_bonus", "label": "Attack Bonus", "type": "int", "min": 0, "max": 9999, "width": 14 },
+        { "field": "defense_bonus", "label": "Defense Bonus", "type": "int", "min": 0, "max": 9999, "width": 15 },
+        { "field": "heal_amount", "label": "Heal Amount", "type": "int", "min": 0, "max": 9999, "width": 14 },
+        { "field": "weight", "label": "Weight", "type": "float", "min": 0.0, "max": 999.0, "decimals": 2, "width": 12 },
+        { "field": "stackable", "label": "Stackable", "type": "bool", "width": 12 },
+        { "field": "max_stack", "label": "Max Stack", "type": "int", "min": 1, "max": 999, "width": 12 },
+        { "field": "tags", "label": "Tags", "type": "string_list", "width": 24 },
+        { "field": "sell_ratio", "label": "Sell Ratio (Calc)", "type": "formula", "formula": "=IF(E{row}>0,ROUND(F{row}/E{row},2),0)", "number_format": "0.00", "width": 17 }
+      ]
+    },
+    {
+      "id": "enemies",
+      "title": "Enemies",
+      "folder": "res://demo/data/enemies",
+      "resource_class": "EnemyData",
+      "id_field": "id",
+      "description": "Combat stats, XP/gold rewards, and item drops (demo/data/enemies/*.tres).",
+      "columns": [
+        { "field": "id", "label": "Enemy ID", "type": "id", "width": 22 },
+        { "field": "display_name", "label": "Enemy Name", "type": "string", "required": true, "width": 22 },
+        { "field": "archetype", "label": "Archetype", "type": "enum", "values": ["beast", "undead", "bandit", "elemental", "boss"], "width": 14 },
+        { "field": "level", "label": "Level", "type": "int", "min": 1, "max": 100, "width": 10 },
+        { "field": "max_hp", "label": "Max HP", "type": "int", "min": 1, "max": 1000000, "width": 12 },
+        { "field": "attack", "label": "Attack", "type": "int", "min": 0, "max": 100000, "width": 12 },
+        { "field": "defense", "label": "Defense", "type": "int", "min": 0, "max": 100000, "width": 12 },
+        { "field": "move_speed", "label": "Move Speed", "type": "float", "min": 0.1, "max": 50.0, "decimals": 2, "width": 13 },
+        { "field": "xp_reward", "label": "XP Reward", "type": "int", "min": 0, "max": 1000000, "width": 13 },
+        { "field": "gold_reward", "label": "Gold Reward", "type": "int", "min": 0, "max": 1000000, "width": 13 },
+        { "field": "is_boss", "label": "Is Boss", "type": "bool", "width": 11 },
+        { "field": "drop_item_id", "label": "Drop Item ID", "type": "ref", "ref_sheet": "items", "allow_empty": true, "width": 20 },
+        { "field": "drop_item_name", "label": "Drop Item (Ref)", "type": "formula", "formula": "=IF(L{row}=\"\",\"\",IFERROR(VLOOKUP(L{row},Items!$A$2:$B$1000,2,FALSE),\"[Unknown]\"))", "width": 20 },
+        { "field": "drop_chance", "label": "Drop Chance", "type": "float", "min": 0.0, "max": 1.0, "decimals": 2, "width": 13 },
+        { "field": "power_score", "label": "Power Score (Calc)", "type": "formula", "formula": "=ROUND(E{row}*0.2+F{row}*2.5+G{row}*1.5,1)", "number_format": "0.0", "width": 18 }
+      ]
+    },
+    {
+      "id": "shops",
+      "title": "Shops",
+      "folder": "res://demo/data/shops",
+      "resource_class": "ShopData",
+      "id_field": "id",
+      "description": "Merchant towns and global price multipliers (demo/data/shops/*.tres).",
+      "columns": [
+        { "field": "id", "label": "Shop ID", "type": "id", "width": 22 },
+        { "field": "display_name", "label": "Shop Name", "type": "string", "required": true, "width": 24 },
+        { "field": "restock_days", "label": "Restock Days", "type": "int", "min": 1, "max": 365, "width": 14 },
+        { "field": "buy_markup", "label": "Buy Markup", "type": "float", "min": 0.1, "max": 10.0, "decimals": 2, "width": 14 },
+        { "field": "sell_markdown", "label": "Sell Markdown", "type": "float", "min": 0.05, "max": 2.0, "decimals": 2, "width": 15 },
+        { "field": "open_at_start", "label": "Open At Start", "type": "bool", "width": 14 },
+        { "field": "featured_item_id", "label": "Featured Item ID", "type": "ref", "ref_sheet": "items", "allow_empty": true, "width": 20 }
+      ]
+    }
+  ],
+  "matrices": [
+    {
+      "id": "shop_prices",
+      "title": "Shop Prices",
+      "row_sheet": "shops",
+      "row_label_field": "display_name",
+      "col_sheet": "items",
+      "col_label_field": "display_name",
+      "dict_field": "item_prices",
+      "min": -1000000,
+      "max": 1000000,
+      "disabled_label": "Not Sold",
+      "description": "2D price matrix mapping each Shop x Item. Positive integer = custom stock price; 0 or negative = not sold."
+    }
+  ]
+}

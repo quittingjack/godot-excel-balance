@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton_knight"
+display_name = "Skeleton Knight"
+archetype = "undead"
+level = 6
+max_hp = 170
+attack = 26
+defense = 18
+move_speed = 3.1
+xp_reward = 95
+gold_reward = 45
+is_boss = false
+drop_item_id = &"iron_sword"
+drop_chance = 0.15

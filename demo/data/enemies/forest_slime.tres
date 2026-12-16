@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"forest_slime"
+display_name = "Forest Slime"
+archetype = "beast"
+level = 1
+max_hp = 45
+attack = 8
+defense = 3
+move_speed = 2.4
+xp_reward = 15
+gold_reward = 6
+is_boss = false
+drop_item_id = &"health_potion"
+drop_chance = 0.2

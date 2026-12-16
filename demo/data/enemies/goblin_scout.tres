@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_scout"
+display_name = "Goblin Scout"
+archetype = "bandit"
+level = 3
+max_hp = 85
+attack = 15
+defense = 7
+move_speed = 4.5
+xp_reward = 38
+gold_reward = 18
+is_boss = false
+drop_item_id = &"goblin_fang"
+drop_chance = 0.65

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/shop_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ironforge_smithy"
+display_name = "Ironforge Smithy"
+restock_days = 4
+buy_markup = 1.1
+sell_markdown = 0.55
+open_at_start = true
+featured_item_id = &"steel_greatsword"
+item_prices = {
+"iron_sword": 115,
+"leather_armor": 255,
+"oak_shield": 90,
+"steel_greatsword": 470
+}

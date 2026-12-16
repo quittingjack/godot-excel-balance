@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_drake"
+display_name = "Ember Drake"
+archetype = "boss"
+level = 15
+max_hp = 1250
+attack = 78
+defense = 44
+move_speed = 5.25
+xp_reward = 850
+gold_reward = 500
+is_boss = true
+drop_item_id = &"steel_greatsword"
+drop_chance = 0.5

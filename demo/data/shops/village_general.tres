@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/shop_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"village_general"
+display_name = "Village General Store"
+restock_days = 2
+buy_markup = 1.0
+sell_markdown = 0.5
+open_at_start = true
+featured_item_id = &"health_potion"
+item_prices = {
+"goblin_fang": 10,
+"health_potion": 40,
+"iron_sword": 125,
+"oak_shield": 95
+}

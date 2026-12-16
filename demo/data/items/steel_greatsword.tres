@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"steel_greatsword"
+display_name = "Steel Greatsword"
+category = "weapon"
+rarity = "rare"
+buy_price = 480
+sell_price = 240
+attack_bonus = 34
+defense_bonus = 2
+heal_amount = 0
+weight = 7.5
+stackable = false
+max_stack = 1
+tags = Array[String](["melee", "two_handed"])

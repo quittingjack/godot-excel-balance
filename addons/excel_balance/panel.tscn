@@ -1,0 +1,115 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/excel_balance/panel.gd" id="1"]
+
+[node name="ExcelBalance" type="VBoxContainer"]
+custom_minimum_size = Vector2(760, 270)
+theme_override_constants/separation = 8
+script = ExtResource("1")
+
+[node name="Info" type="Label" parent="."]
+layout_mode = 2
+text = "Edit yellow cells in Excel / LibreOffice (.xlsx), then validate and apply directly to Godot .tres Resources with native Undo/Redo."
+autowrap_mode = 2
+
+[node name="Paths" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="WorkbookLabel" type="Label" parent="Paths"]
+layout_mode = 2
+text = "Workbook (.xlsx)"
+
+[node name="Workbook" type="LineEdit" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Path to the .xlsx balance workbook (res:// or absolute path)."
+placeholder_text = "res://demo/balance_workbook.xlsx"
+
+[node name="Browse" type="Button" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Choose an existing .xlsx balance workbook."
+text = "Browse..."
+
+[node name="SchemaLabel" type="Label" parent="Paths"]
+layout_mode = 2
+text = "Schema (.json)"
+
+[node name="Schema" type="LineEdit" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Path to balance_schema.json describing Resource folders, columns, and validation rules."
+placeholder_text = "res://balance_schema.json (blank = ProjectSettings default)"
+
+[node name="BrowseSchema" type="Button" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Choose a balance_schema.json configuration file."
+text = "Browse..."
+
+[node name="PythonLabel" type="Label" parent="Paths"]
+layout_mode = 2
+text = "Python 3.10+"
+
+[node name="Python" type="LineEdit" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Optional explicit Python executable path. Leave blank to auto-detect (zero pip packages required)."
+placeholder_text = "Auto-detect Python 3.10+ (pure stdlib, zero pip installs required)"
+
+[node name="Open" type="Button" parent="Paths"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Open the configured .xlsx workbook in Excel or LibreOffice Calc."
+text = "Open Workbook"
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Apply" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Validate the workbook and write changed fields to .tres Resources (with Editor Undo/Redo)."
+text = "Apply Workbook"
+
+[node name="Check" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Dry-run: read and validate the workbook and preview changes without writing any .tres files."
+text = "Validate Only"
+
+[node name="Export" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Scan all Resources configured in the schema and export a fresh .xlsx workbook with a new baseline."
+text = "Export Fresh Workbook..."
+
+[node name="Watch" type="CheckBox" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Watch the workbook for saves while the Editor is open. Applies automatically after 1 second of stability."
+text = "Auto-apply on save"
+
+[node name="Result" type="TextEdit" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+editable = false
+wrap_mode = 1
+text = "Select a workbook to validate or apply. Enable 'Auto-apply on save' to sync changes automatically after saving in Excel or LibreOffice."
+
+[node name="FilePicker" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Select File"
+size = Vector2i(880, 560)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.xlsx ; Excel Workbook")

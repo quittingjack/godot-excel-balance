@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"health_potion"
+display_name = "Health Potion"
+category = "consumable"
+rarity = "common"
+buy_price = 40
+sell_price = 18
+attack_bonus = 0
+defense_bonus = 0
+heal_amount = 75
+weight = 0.35
+stackable = true
+max_stack = 20
+tags = Array[String](["healing", "alchemy"])

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_fang"
+display_name = "Goblin Fang"
+category = "material"
+rarity = "common"
+buy_price = 0
+sell_price = 12
+attack_bonus = 0
+defense_bonus = 0
+heal_amount = 0
+weight = 0.1
+stackable = true
+max_stack = 99
+tags = Array[String](["loot", "crafting"])
